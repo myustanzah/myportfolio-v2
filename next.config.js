@@ -1,6 +1,5 @@
-const { withContentlayer } = require("next-contentlayer2");
-
-import("./env.mjs");
+import { withContentlayer } from "next-contentlayer2";
+import "./env.mjs";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -23,8 +22,28 @@ const nextConfig = {
     ],
   },
   experimental: {
-    serverComponentsExternalPackages: ["@prisma/client"],
+    serverComponentsExternalPackages: ["@prisma/client", "pg"],
+  },
+  webpack: (config, { isServer }) => {
+    config.externals.push({ "pg-native": "pg-native" });
+
+    if (!isServer) {
+      config.resolve.fallback = {
+        ...config.resolve.fallback,
+        crypto: false,
+        stream: false,
+        fs: false,
+        path: false,
+        os: false,
+      };
+    }
+
+    config.externals.push({
+      "@prisma/client": "@prisma/client",
+    });
+
+    return config;
   },
 };
 
-module.exports = withContentlayer(nextConfig);
+export default withContentlayer(nextConfig);

@@ -1,17 +1,55 @@
-import { PrismaClient } from "@prisma/client"
+// // import "server-only";
+
+// // import "dotenv/config";
+// // import { PrismaClient } from "@/generated/prisma/client";
+// // import { PrismaPg } from "@prisma/adapter-pg";
+// // import { env } from "@/env.mjs";
+
+// // // const connectionString = `${process.env.DATABASE_URL}`;
+// // const connectionString = env.DATABASE_URL
+// // const adapter = new PrismaPg({ connectionString });
+
+// // const globalForPrisma = globalThis as unknown as {
+// //   prisma: PrismaClient | undefined;
+// // };
+
+// // export const prisma = globalForPrisma.prisma ?? new PrismaClient({ adapter });
+
+// // if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
+
+// import "server-only";
+// import { PrismaClient } from "@/generated/prisma/client";
+// import { PrismaPg } from "@prisma/adapter-pg";
+// import { env } from "@/env.mjs";
+
+// const globalForPrisma = globalThis as unknown as {
+//   prisma: PrismaClient | undefined;
+// };
+
+// function createPrismaClient() {
+//   const connectionString = env.DATABASE_URL;
+//   console.log("=== createPrismaClient called ===");
+//   console.log("DATABASE_URL exists:", !!connectionString);
+//   if (!connectionString) throw new Error("DATABASE_URL is not defined");
+//   const adapter = new PrismaPg({ connectionString });
+//   return new PrismaClient({ adapter });
+// }
+
+// export const prisma = globalForPrisma.prisma ?? createPrismaClient();
+
+// if (process.env.NODE_ENV !== "production") {
+//   globalForPrisma.prisma = prisma;
+// }
+
 import "server-only";
+import { PrismaClient } from "@prisma/client";
 
-declare global {
-  // eslint-disable-next-line no-var
-  var cachedPrisma: PrismaClient
-}
+const globalForPrisma = globalThis as unknown as {
+  prisma: PrismaClient | undefined;
+};
 
-export let prisma: PrismaClient
-if (process.env.NODE_ENV === "production") {
-  prisma = new PrismaClient()
-} else {
-  if (!global.cachedPrisma) {
-    global.cachedPrisma = new PrismaClient()
-  }
-  prisma = global.cachedPrisma
+export const prisma = globalForPrisma.prisma ?? new PrismaClient();
+
+if (process.env.NODE_ENV !== "production") {
+  globalForPrisma.prisma = prisma;
 }

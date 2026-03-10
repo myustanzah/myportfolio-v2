@@ -5,14 +5,15 @@ import { Resend } from "resend";
 import { env } from "@/env.mjs";
 import { siteConfig } from "@/config/site";
 
-import { getUserByEmail } from "./user";
+import { createUser, getUserByEmail } from "./user";
 
 export const resend = new Resend(env.RESEND_API_KEY);
 
-export const sendVerificationRequest: EmailConfig["sendVerificationRequest"] =
-  async ({ identifier, url, provider }) => {
+export const sendVerificationRequest: EmailConfig["sendVerificationRequest"] = async ({ identifier, url, provider }) => {
+    console.log("sendVerificationRequest called with identifier:", identifier, url, provider);
     const user = await getUserByEmail(identifier);
-    if (!user || !user.name) return;
+    // const createNewUser = await createUser(identifier, identifier.split("@")[0]);
+    // if (!user || !user.name) return;
 
     const userVerified = user?.emailVerified ? true : false;
     const authSubject = userVerified
@@ -24,17 +25,15 @@ export const sendVerificationRequest: EmailConfig["sendVerificationRequest"] =
         from: provider.from,
         to:
           process.env.NODE_ENV === "development"
-            ? "delivered@resend.dev"
+            ? "muhammadyustanzah@gmail.com"
             : identifier,
         subject: authSubject,
         react: MagicLinkEmail({
-          firstName: user?.name as string,
+          firstName: user?.name as string || identifier.split("@")[0],
           actionUrl: url,
           mailType: userVerified ? "login" : "register",
           siteName: siteConfig.name,
         }),
-        // Set this to prevent Gmail from threading emails.
-        // More info: https://resend.com/changelog/custom-email-headers
         headers: {
           "X-Entity-Ref-ID": new Date().getTime() + "",
         },
@@ -44,7 +43,7 @@ export const sendVerificationRequest: EmailConfig["sendVerificationRequest"] =
         throw new Error(error?.message);
       }
 
-      // console.log(data)
+      console.log(data)
     } catch (error) {
       throw new Error("Failed to send verification email.");
     }

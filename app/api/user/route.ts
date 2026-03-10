@@ -1,3 +1,5 @@
+"use server";
+
 import { auth } from "@/auth";
 
 import { prisma } from "@/lib/db";
@@ -13,7 +15,7 @@ export const DELETE = auth(async (req) => {
   }
 
   try {
-    await prisma.user.delete({
+    await prisma.users.delete({
       where: {
         id: currentUser.id,
       },

@@ -27,3 +27,18 @@ export const getUserById = async (id: string) => {
     return null;
   }
 };
+
+export const createUser = async (email: string, name: string) => {
+  try {
+    const user = await prisma.user.create({
+      data: {
+        id: crypto.randomUUID(),
+        email,
+        name,
+      },
+    });
+    return user;
+  } catch {
+    return null;
+  }
+};

@@ -22,6 +22,11 @@ interface NavBarProps {
   large?: boolean;
 }
 
+type ConfigMapProps = {
+  docs: typeof docsConfig.mainNav;
+  [key: string]: any;
+}
+
 export function NavBar({ scroll = false }: NavBarProps) {
   const scrolled = useScroll(50);
   const { data: session, status } = useSession();
@@ -30,7 +35,7 @@ export function NavBar({ scroll = false }: NavBarProps) {
   const selectedLayout = useSelectedLayoutSegment();
   const documentation = selectedLayout === "docs";
 
-  const configMap = {
+  const configMap : ConfigMapProps = {
     docs: docsConfig.mainNav,
   };
 
@@ -57,7 +62,7 @@ export function NavBar({ scroll = false }: NavBarProps) {
 
           {links && links.length > 0 ? (
             <nav className="hidden gap-6 md:flex">
-              {links.map((item, index) => (
+              {links.map(({item, index} : { item: any; index: number }) => (
                 <Link
                   key={index}
                   href={item.disabled ? "#" : item.href}

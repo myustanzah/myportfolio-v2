@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { Icons } from "@/components/shared/icons";
+import { func } from "prop-types";
 
 interface UserAuthFormProps extends React.HTMLAttributes<HTMLDivElement> {
   type?: string;
@@ -50,14 +51,21 @@ export function UserAuthForm({ className, type, ...props }: UserAuthFormProps) {
       });
     }
 
+    console.log("Masuk submit", signInResult);
     return toast.success("Check your email", {
       description: "We sent you a login link. Be sure to check your spam too.",
     });
   }
 
+  function handleGoogleSignIn() {
+    console.log("Masuk google sign in");
+    setIsGoogleLoading(true);
+    signIn("google");
+  }
+
   return (
     <div className={cn("grid gap-6", className)} {...props}>
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form onSubmit={handleSubmit(onSubmit)} noValidate>
         <div className="grid gap-2">
           <div className="grid gap-1">
             <Label className="sr-only" htmlFor="email">
@@ -100,10 +108,7 @@ export function UserAuthForm({ className, type, ...props }: UserAuthFormProps) {
       <button
         type="button"
         className={cn(buttonVariants({ variant: "outline" }))}
-        onClick={() => {
-          setIsGoogleLoading(true);
-          signIn("google");
-        }}
+        onClick={handleGoogleSignIn}
         disabled={isLoading || isGoogleLoading}
       >
         {isGoogleLoading ? (

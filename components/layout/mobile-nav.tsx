@@ -15,13 +15,18 @@ import { Icons } from "@/components/shared/icons";
 
 import { ModeToggle } from "./mode-toggle";
 
+type ConfigMapProps = {
+  docs: typeof docsConfig.mainNav;
+  [key: string]: any;
+}
+
 export function NavMobile() {
   const { data: session } = useSession();
   const [open, setOpen] = useState(false);
   const selectedLayout = useSelectedLayoutSegment();
   const documentation = selectedLayout === "docs";
 
-  const configMap = {
+  const configMap : ConfigMapProps = {
     docs: docsConfig.mainNav,
   };
 
@@ -60,7 +65,7 @@ export function NavMobile() {
         )}
       >
         <ul className="grid divide-y divide-muted">
-          {links && links.length > 0 && links.map(({ title, href }) => (
+          {links && links.length > 0 && links.map(({ title, href }: { title: string; href: string }) => (
             <li key={href} className="py-3">
               <Link
                 href={href}

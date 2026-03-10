@@ -11,6 +11,7 @@ import { Icons } from "@/components/shared/icons";
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
 import { siteConfig } from "@/config/site";
+import router from "next/router";
 
 function SignInModal({
   showSignInModal,
@@ -20,6 +21,22 @@ function SignInModal({
   setShowSignInModal: Dispatch<SetStateAction<boolean>>;
 }) {
   const [signInClicked, setSignInClicked] = useState(false);
+
+  const handleSignInGoogleClick = async () => {
+      setSignInClicked(true);
+      // signIn("google", { redirect: false }).then(() =>
+      //   setTimeout(() => {
+      //     setShowSignInModal(false);
+      //   }, 400),
+      // );
+      const res = await signIn("google", { redirect: false });
+      console.log("Sign in result:", res);
+
+      if (res?.ok) {
+        router.push("/dashboard");
+      }
+
+  }
 
   return (
     <Modal showModal={showSignInModal} setShowModal={setShowSignInModal}>
@@ -39,14 +56,7 @@ function SignInModal({
           <Button
             variant="default"
             disabled={signInClicked}
-            onClick={() => {
-              setSignInClicked(true);
-              signIn("google", { redirect: false }).then(() =>
-                setTimeout(() => {
-                  setShowSignInModal(false);
-                }, 400),
-              );
-            }}
+            onClick={handleSignInGoogleClick}
           >
             {signInClicked ? (
               <Icons.spinner className="mr-2 size-4 animate-spin" />

@@ -4,6 +4,7 @@
 /node_modules
 /.pnp
 .pnp.js
+package-lock.json
 
 # testing
 /coverage
@@ -41,3 +42,10 @@ next-env.d.ts
 
 .vscode
 .contentlayer
+/generated/prisma
+
+/generated/prisma
+
+/generated/prisma
+
+/generated/prisma
